@@ -14,24 +14,6 @@
   <body>
     <main class="app-shell">
       <section class="card" aria-labelledby="page-title">
-        <div class="mobile-tool-picker">
-          <button id="mobile-tool-menu-button" class="mobile-tool-menu-button" type="button" aria-expanded="false" aria-controls="mobile-tool-drawer" aria-label="開啟工具選單">
-            <span class="mobile-menu-icon-shell" aria-hidden="true"><span class="mobile-menu-icon"><i></i><i></i><i></i></span></span>
-            <span class="mobile-tool-title"><strong class="mobile-tool-current">移除密碼</strong></span>
-          </button>
-          <label class="visually-hidden" for="tool-select">選擇工具</label>
-          <select id="tool-select">
-            <option value="unlock">移除密碼</option>
-            <option value="protect">加上密碼</option>
-            <option value="merge">合併 PDF</option>
-            <option value="split">拆分 PDF</option>
-            <option value="pages">頁面管理</option>
-            <option value="decorate">浮水印／頁碼</option>
-            <option value="pdf-to-jpg">PDF 轉 JPG</option>
-            <option value="jpg-to-pdf">JPG 轉 PDF</option>
-          </select>
-        </div>
-
         <div class="header-bar">
           <div class="eyebrow">本機瀏覽器 PDF 工具</div>
           <div class="extension-preferences">
@@ -66,11 +48,57 @@
         <h1 id="page-title">PDF 本機工具箱</h1>
         <p class="privacy-note"><span class="privacy-badge">✓ 100% 本機處理</span><span>檔案不會上傳至任何伺服器</span></p>
 
+        <div class="tool-navigation">
+          <div class="mobile-tool-picker">
+            <button id="mobile-tool-menu-button" class="mobile-tool-menu-button" type="button" aria-expanded="false" aria-controls="mobile-tool-drawer" aria-label="開啟工具選單" aria-describedby="mobile-tool-current">
+              <span class="mobile-menu-icon-shell" aria-hidden="true"><span class="mobile-menu-icon"><i></i><i></i><i></i></span></span>
+              <span class="mobile-tool-title"><strong class="mobile-tool-current" id="mobile-tool-current">移除密碼</strong></span>
+            </button>
+            <label class="visually-hidden" for="tool-select">選擇工具</label>
+            <select id="tool-select">
+              <option value="unlock">移除密碼</option>
+              <option value="protect">加上密碼</option>
+              <option value="merge">合併 PDF</option>
+              <option value="split">拆分 PDF</option>
+              <option value="pages">頁面管理</option>
+              <option value="decorate">浮水印／頁碼</option>
+              <option value="pdf-to-jpg">PDF 轉 JPG</option>
+              <option value="jpg-to-pdf">JPG 轉 PDF</option>
+              <optgroup label="進階工具">
+                <option value="pdf-to-word">PDF 轉 Word</option>
+                <option value="pdf-to-excel">PDF 轉 Excel</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <nav class="tool-tabs" aria-label="PDF 工具">
+            <button class="tool-tab is-active" type="button" data-tool="unlock">移除密碼</button>
+            <button class="tool-tab" type="button" data-tool="protect">加上密碼</button>
+            <button class="tool-tab" type="button" data-tool="merge">合併 PDF</button>
+            <button class="tool-tab" type="button" data-tool="split">拆分 PDF</button>
+            <button class="tool-tab" type="button" data-tool="pages">頁面管理</button>
+            <button id="nup-tool-tab" class="nup-tool-tab" type="button" data-tool="nup">多頁合版</button>
+            <button class="tool-tab" type="button" data-tool="decorate">浮水印／頁碼</button>
+            <button class="tool-tab" type="button" data-tool="pdf-to-jpg">PDF 轉 JPG</button>
+            <button class="tool-tab" type="button" data-tool="jpg-to-pdf">JPG 轉 PDF</button>
+            <details class="advanced-tool-group">
+              <summary class="advanced-tool-toggle" aria-controls="advanced-tool-list">
+                <span id="advanced-tools-label">進階工具</span>
+                <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4" /></svg>
+              </summary>
+              <div id="advanced-tool-list" class="advanced-tool-list" role="group" aria-label="進階工具">
+                <button class="tool-tab" type="button" data-tool="pdf-to-word" aria-pressed="false">PDF 轉 Word</button>
+                <button class="tool-tab" type="button" data-tool="pdf-to-excel" aria-pressed="false">PDF 轉 Excel</button>
+              </div>
+            </details>
+          </nav>
+        </div>
+
         <div id="mobile-tool-drawer" class="mobile-tool-drawer" hidden>
-          <button class="mobile-tool-backdrop" type="button" aria-label="關閉工具選單"></button>
-          <aside class="mobile-tool-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="page-title">
+          <button class="mobile-tool-backdrop" type="button" tabindex="-1" aria-label="關閉工具選單"></button>
+          <aside class="mobile-tool-drawer-panel" role="dialog" aria-modal="true" aria-label="PDF 工具">
             <header>
-              <div id="mobile-drawer-brand-slot"></div>
+              <div id="mobile-drawer-brand-slot"><h2 class="compact-drawer-title">PDF 工具</h2></div>
               <button id="mobile-tool-drawer-close" type="button" aria-label="關閉工具選單">×</button>
             </header>
             <nav id="mobile-tool-drawer-list" aria-label="PDF 工具"></nav>
@@ -80,18 +108,6 @@
             </section>
           </aside>
         </div>
-
-        <nav class="tool-tabs" aria-label="PDF 工具">
-          <button class="tool-tab is-active" type="button" data-tool="unlock">移除密碼</button>
-          <button class="tool-tab" type="button" data-tool="protect">加上密碼</button>
-          <button class="tool-tab" type="button" data-tool="merge">合併 PDF</button>
-          <button class="tool-tab" type="button" data-tool="split">拆分 PDF</button>
-          <button class="tool-tab" type="button" data-tool="pages">頁面管理</button>
-          <button id="nup-tool-tab" class="nup-tool-tab" type="button" data-tool="nup">多頁合版</button>
-          <button class="tool-tab" type="button" data-tool="decorate">浮水印／頁碼</button>
-          <button class="tool-tab" type="button" data-tool="pdf-to-jpg">PDF 轉 JPG</button>
-          <button class="tool-tab" type="button" data-tool="jpg-to-pdf">JPG 轉 PDF</button>
-        </nav>
 
         <div class="tool-heading-row">
           <section class="tool-intro" aria-live="polite">

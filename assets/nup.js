@@ -80,10 +80,13 @@ function loadPdfLib() {
 }
 
 function activate() {
-  if (active) return;
+  if (active || toolSelect.disabled) return;
   active = true;
   previousHeading = { title: title.textContent, description: description.textContent };
-  document.querySelectorAll('.tool-tab').forEach((item) => item.classList.remove('is-active'));
+  document.querySelectorAll('.tool-tab').forEach((item) => {
+    item.classList.remove('is-active');
+    item.setAttribute('aria-pressed', 'false');
+  });
   document.querySelector('.card')?.classList.remove('page-manager-mode', 'decorate-mode');
   document.querySelector('.card')?.classList.add('nup-mode');
   tab.classList.add('is-active');

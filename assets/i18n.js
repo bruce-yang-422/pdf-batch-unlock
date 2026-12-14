@@ -490,6 +490,21 @@ rows.push(
   ['同一張紙內各頁之間的距離', 'Distance between pages placed on the same sheet', '同じ用紙に配置するページ同士の間隔', '한 장에 배치된 페이지 사이의 간격', 'Distancia entre las páginas de una misma hoja', 'Abstand zwischen den Seiten auf demselben Blatt', 'Distance entre les pages placées sur une même feuille', '同一张纸内各页面之间的距离', 'Расстояние между страницами на одном листе', 'Distância entre as páginas na mesma folha', 'ระยะห่างระหว่างหน้าที่วางอยู่ในกระดาษแผ่นเดียวกัน', 'Khoảng cách giữa các trang trên cùng một tờ giấy', 'Jarak antarhalaman pada lembar yang sama']
 );
 
+rows.push(
+  ['進階工具', 'Advanced tools', '高度なツール', '고급 도구', 'Herramientas avanzadas', 'Erweiterte Werkzeuge', 'Outils avancés', '高级工具', 'Расширенные инструменты', 'Ferramentas avançadas', 'เครื่องมือขั้นสูง', 'Công cụ nâng cao', 'Alat lanjutan'],
+  ['PDF 轉 Word', 'PDF to Word', 'PDF を Word に変換', 'PDF를 Word로 변환', 'PDF a Word', 'PDF in Word', 'PDF vers Word', 'PDF 转 Word', 'PDF в Word', 'PDF para Word', 'PDF เป็น Word', 'PDF sang Word', 'PDF ke Word'],
+  ['PDF 轉 Excel', 'PDF to Excel', 'PDF を Excel に変換', 'PDF를 Excel로 변환', 'PDF a Excel', 'PDF in Excel', 'PDF vers Excel', 'PDF 转 Excel', 'PDF в Excel', 'PDF para Excel', 'PDF เป็น Excel', 'PDF sang Excel', 'PDF ke Excel'],
+  ['從 PDF 擷取文字，轉成可編輯的 Word 文件（.docx）。', 'Extract PDF text into an editable Word document (.docx).', 'PDF のテキストを抽出し、編集可能な Word 文書（.docx）に変換します。', 'PDF에서 텍스트를 추출해 편집 가능한 Word 문서(.docx)로 변환합니다.', 'Extrae el texto del PDF en un documento de Word editable (.docx).', 'Extrahiert PDF-Text in ein bearbeitbares Word-Dokument (.docx).', 'Extrait le texte du PDF dans un document Word modifiable (.docx).', '从 PDF 提取文字，转换为可编辑的 Word 文档（.docx）。', 'Извлеките текст из PDF в редактируемый документ Word (.docx).', 'Extraia o texto do PDF para um documento editável do Word (.docx).', 'แยกข้อความจาก PDF เป็นเอกสาร Word ที่แก้ไขได้ (.docx)', 'Trích xuất văn bản PDF thành tài liệu Word có thể chỉnh sửa (.docx).', 'Ekstrak teks PDF menjadi dokumen Word yang dapat diedit (.docx).'],
+  ['依文字位置推算表格的列與欄，每個 PDF 頁面輸出為一張 Excel 工作表（.xlsx）。', 'Infer table rows and columns from text positions and export each PDF page as an Excel worksheet (.xlsx).', 'テキストの位置から表の行と列を推定し、PDF の各ページを Excel のワークシート（.xlsx）に変換します。', '텍스트 위치를 기준으로 표의 행과 열을 추정하고 PDF 페이지마다 Excel 워크시트(.xlsx)를 만듭니다.', 'Deduce las filas y columnas según la posición del texto y exporta cada página a una hoja de Excel (.xlsx).', 'Ermittelt Zeilen und Spalten anhand der Textposition und exportiert jede PDF-Seite als Excel-Arbeitsblatt (.xlsx).', 'Déduit les lignes et colonnes de la position du texte et exporte chaque page du PDF vers une feuille Excel (.xlsx).', '按文字位置推算表格的行与列，每个 PDF 页面输出为一张 Excel 工作表（.xlsx）。', 'Строки и столбцы определяются по расположению текста. Каждая страница PDF становится листом Excel (.xlsx).', 'Identifica linhas e colunas pela posição do texto e exporta cada página do PDF para uma planilha do Excel (.xlsx).', 'ประเมินแถวและคอลัมน์จากตำแหน่งข้อความ แล้วส่งออก PDF แต่ละหน้าเป็นแผ่นงาน Excel (.xlsx)', 'Ước tính hàng và cột từ vị trí văn bản, rồi xuất mỗi trang PDF thành một trang tính Excel (.xlsx).', 'Perkirakan baris dan kolom dari posisi teks, lalu ekspor setiap halaman PDF ke lembar kerja Excel (.xlsx).'],
+  ['轉換並下載 Word', 'Convert and download Word', '変換して Word をダウンロード', '변환 후 Word 다운로드', 'Convertir y descargar Word', 'Konvertieren und Word herunterladen', 'Convertir et télécharger le Word', '转换并下载 Word', 'Преобразовать и скачать Word', 'Converter e baixar Word', 'แปลงและดาวน์โหลด Word', 'Chuyển đổi và tải Word', 'Konversi dan unduh Word'],
+  ['轉換並下載 Excel', 'Convert and download Excel', '変換して Excel をダウンロード', '변환 후 Excel 다운로드', 'Convertir y descargar Excel', 'Konvertieren und Excel herunterladen', 'Convertir et télécharger le fichier Excel', '转换并下载 Excel', 'Преобразовать и скачать Excel', 'Converter e baixar Excel', 'แปลงและดาวน์โหลด Excel', 'Chuyển đổi và tải Excel', 'Konversi dan unduh Excel'],
+  ['掃描頁面需先做 OCR。輸出會省略圖片，版面可能改變。', 'Scanned pages need OCR first. Images are omitted and the layout may change.', 'スキャンしたページには事前に OCR が必要です。画像は省略され、レイアウトが変わる場合があります。', '스캔한 페이지는 먼저 OCR이 필요합니다. 이미지는 생략되며 레이아웃이 바뀔 수 있습니다.', 'Las páginas escaneadas requieren OCR previo. Se omiten las imágenes y el diseño puede cambiar.', 'Gescannte Seiten benötigen zuvor OCR. Bilder entfallen und das Layout kann sich ändern.', 'Les pages numérisées nécessitent une reconnaissance OCR préalable. Les images sont omises et la mise en page peut changer.', '扫描页面需先做 OCR。输出会省略图片，版式可能改变。', 'Для отсканированных страниц сначала выполните OCR. Изображения пропускаются, а расположение текста может измениться.', 'Páginas digitalizadas precisam de OCR antes da conversão. As imagens são omitidas e o layout pode mudar.', 'หน้าสแกนต้องผ่าน OCR ก่อน ระบบจะละภาพและเค้าโครงอาจเปลี่ยนไป', 'Trang quét cần OCR trước. Hình ảnh sẽ bị bỏ qua và bố cục có thể thay đổi.', 'Halaman pindaian perlu OCR terlebih dahulu. Gambar dilewati dan tata letak dapat berubah.'],
+  ['此 PDF 沒有可擷取的文字。掃描檔請先做 OCR。', 'This PDF has no extractable text. Run OCR first if it was scanned.', 'この PDF には抽出できるテキストがありません。スキャンした場合は先に OCR を実行してください。', '이 PDF에는 추출할 수 있는 텍스트가 없습니다. 스캔한 파일은 먼저 OCR을 실행하세요.', 'Este PDF no contiene texto extraíble. Si es un escaneo, aplica OCR primero.', 'Diese PDF enthält keinen extrahierbaren Text. Bei Scans zuerst OCR ausführen.', 'Ce PDF ne contient aucun texte extractible. S’il est numérisé, appliquez d’abord l’OCR.', '此 PDF 没有可提取的文字。扫描件请先做 OCR。', 'В этом PDF нет текста для извлечения. Если это скан, сначала выполните OCR.', 'Este PDF não tem texto extraível. Se foi digitalizado, use OCR primeiro.', 'PDF นี้ไม่มีข้อความที่แยกได้ หากเป็นไฟล์สแกน ให้ทำ OCR ก่อน', 'PDF này không có văn bản có thể trích xuất. Hãy chạy OCR trước nếu đây là bản quét.', 'PDF ini tidak memiliki teks yang dapat diekstrak. Jalankan OCR terlebih dahulu jika ini hasil pindaian.'],
+  ['這個工具需要 PDF 內有可選取的文字。', 'This tool requires selectable text in the PDF.', 'このツールには選択できるテキストを含む PDF が必要です。', '이 도구를 사용하려면 PDF에 선택 가능한 텍스트가 있어야 합니다.', 'Esta herramienta requiere texto seleccionable en el PDF.', 'Dieses Werkzeug benötigt auswählbaren Text in der PDF.', 'Cet outil nécessite du texte sélectionnable dans le PDF.', '此工具需要 PDF 中有可选取的文字。', 'Для работы инструмента в PDF должен быть выделяемый текст.', 'Esta ferramenta requer que o PDF tenha texto selecionável.', 'เครื่องมือนี้ต้องใช้ PDF ที่มีข้อความให้เลือกได้', 'Công cụ này cần PDF có văn bản có thể chọn được.', 'Alat ini memerlukan teks yang dapat dipilih di PDF.'],
+  ['先做 OCR，再使用含文字的 PDF 轉換。', 'Run OCR and convert the resulting PDF with selectable text.', 'OCR を実行し、選択できるテキストが入った PDF を変換してください。', 'OCR을 실행한 다음 선택 가능한 텍스트가 포함된 PDF를 변환하세요.', 'Aplica OCR y convierte el PDF resultante con texto seleccionable.', 'Führen Sie OCR aus und konvertieren Sie die resultierende PDF mit auswählbarem Text.', 'Appliquez l’OCR, puis convertissez le PDF obtenu avec du texte sélectionnable.', '先做 OCR，再使用含文字的 PDF 转换。', 'Выполните OCR и преобразуйте полученный PDF с выделяемым текстом.', 'Use OCR e converta o PDF resultante com texto selecionável.', 'ทำ OCR แล้วแปลง PDF ที่มีข้อความให้เลือกได้', 'Hãy chạy OCR rồi chuyển đổi tệp PDF có văn bản chọn được.', 'Jalankan OCR lalu konversi PDF yang berisi teks yang dapat dipilih.'],
+  ['PDF 內容超出 Excel 工作表的容量。請拆分 PDF 或縮減內容後再試。', 'The content exceeds the Excel worksheet limits. Split the PDF or reduce the content and try again.', '内容が Excel ワークシートの上限を超えています。PDF を分割するか、内容を減らして再試行してください。', '내용이 Excel 워크시트 한도를 초과합니다. PDF를 분할하거나 내용을 줄인 뒤 다시 시도하세요.', 'El contenido supera los límites de una hoja de Excel. Divide el PDF o reduce el contenido e inténtalo de nuevo.', 'Der Inhalt überschreitet die Grenzen eines Excel-Arbeitsblatts. Teilen Sie die PDF oder reduzieren Sie den Inhalt und versuchen Sie es erneut.', 'Le contenu dépasse les limites d’une feuille Excel. Divisez le PDF ou réduisez le contenu avant de réessayer.', 'PDF 内容超出 Excel 工作表的容量。请拆分 PDF 或缩减内容后重试。', 'Содержимое превышает ограничения листа Excel. Разделите PDF или уменьшите объём содержимого и повторите попытку.', 'O conteúdo excede os limites da planilha do Excel. Divida o PDF ou reduza o conteúdo e tente novamente.', 'เนื้อหาเกินขีดจำกัดของแผ่นงาน Excel ให้แยก PDF หรือลดเนื้อหาแล้วลองอีกครั้ง', 'Nội dung vượt giới hạn trang tính Excel. Hãy chia PDF hoặc giảm nội dung rồi thử lại.', 'Konten melebihi batas lembar kerja Excel. Pisahkan PDF atau kurangi konten, lalu coba lagi.'],
+);
+
 // Keep tool names, actions and privacy copy idiomatic in the original locales.
 const localizedCopy = {
   'PDF 本機工具箱': ['PDF 本機工具箱', 'PDF Toolbox', 'PDFツールボックス', 'PDF 도구 모음', 'Herramientas PDF', 'PDF-Werkzeuge', 'Outils PDF'],
@@ -594,11 +609,26 @@ function translateDynamic(text) {
     'Seleccionado: {0} ({1})', 'Ausgewählt: {0} ({1})', 'Sélectionné : {0} ({1})',
     '已选择：{0}（{1}）', 'Выбрано: {0} ({1})', 'Selecionado: {0} ({1})', 'เลือกแล้ว: {0} ({1})', 'Đã chọn: {0} ({1})', 'Dipilih: {0} ({1})',
   ], [match[1], match[2]]);
-  match = text.match(/^完成，已下載 (.+)。$/);
+  match = text.match(/^正在處理 (.+)（(\d+)\/(\d+)）…$/);
   if (match) return template([
-    '完成，已下載 {0}。', 'Complete. Downloaded {0}.', '完了。{0} をダウンロードしました。', '{0} 다운로드 완료.',
-    'Completado. Se descargó {0}.', 'Abgeschlossen. {0} wurde heruntergeladen.', 'Terminé. {0} a été téléchargé.',
-    '处理完成，已下载 {0}。', 'Готово. Файл {0} скачан.', 'Tudo pronto. {0} foi baixado.', 'เสร็จแล้ว ดาวน์โหลด {0} แล้ว', 'Đã tải xuống {0}.', 'Selesai. {0} telah diunduh.',
+    '正在處理 {0}（{1}/{2}）…', 'Processing {0} ({1}/{2})…', '{0} を処理中（{1}/{2}）…', '{0} 처리 중 ({1}/{2})…',
+    'Procesando {0} ({1}/{2})…', '{0} wird verarbeitet ({1}/{2})…', 'Traitement de {0} ({1}/{2})…', '正在处理 {0}（{1}/{2}）…',
+    'Обработка {0} ({1}/{2})…', 'Processando {0} ({1}/{2})…', 'กำลังประมวลผล {0} ({1}/{2})…', 'Đang xử lý {0} ({1}/{2})…', 'Memproses {0} ({1}/{2})…',
+  ], [match[1], match[2], match[3]]);
+  match = text.match(/^完成，已下載 (.+?)。(有 \d+ 頁無可擷取的文字。)?$/);
+  if (match) {
+    const completed = template([
+      '完成，已下載 {0}。', 'Complete. Downloaded {0}.', '完了。{0} をダウンロードしました。', '{0} 다운로드 완료.',
+      'Completado. Se descargó {0}.', 'Abgeschlossen. {0} wurde heruntergeladen.', 'Terminé. {0} a été téléchargé.',
+      '处理完成，已下载 {0}。', 'Готово. Файл {0} скачан.', 'Tudo pronto. {0} foi baixado.', 'เสร็จแล้ว ดาวน์โหลด {0} แล้ว', 'Đã tải xuống {0}.', 'Selesai. {0} telah diunduh.',
+    ], [match[1]]);
+    return match[2] ? `${completed} ${translateText(match[2])}` : completed;
+  }
+  match = text.match(/^有 (\d+) 頁無可擷取的文字。$/);
+  if (match) return template([
+    '有 {0} 頁無可擷取的文字。', 'Pages with no extractable text: {0}.', '抽出できるテキストがないページ数: {0}。', '추출할 수 있는 텍스트가 없는 페이지: {0}쪽.',
+    'Páginas sin texto extraíble: {0}.', 'Seiten ohne extrahierbaren Text: {0}.', 'Pages sans texte extractible : {0}.', '有 {0} 页无可提取的文字。',
+    'Страниц без извлекаемого текста: {0}.', 'Páginas sem texto extraível: {0}.', 'หน้าที่ไม่มีข้อความให้แยก: {0} หน้า', 'Số trang không có văn bản trích xuất được: {0}.', 'Halaman tanpa teks yang dapat diekstrak: {0}.',
   ], [match[1]]);
   if (text.startsWith('可能原因：')) {
     return `${rowsByCanonical.get('可能原因：')[localeIndex.get(currentLocale)]}${translateText(text.slice(5))}`;
@@ -636,12 +666,12 @@ function translateTree(root = document.body) {
     lastOutputByTextNode.set(node, translated);
   }
 
-  const elements = root.querySelectorAll?.('[placeholder], [title], [aria-label], [alt]') ?? [];
+  const elements = root.querySelectorAll?.('[placeholder], [title], [aria-label], [alt], optgroup[label]') ?? [];
   for (const element of elements) {
     if (shouldSkip(element)) continue;
     const entries = attributesByElement.get(element) ?? new Map();
     attributesByElement.set(element, entries);
-    for (const attribute of ['placeholder', 'title', 'aria-label', 'alt']) {
+    for (const attribute of ['placeholder', 'title', 'aria-label', 'alt', 'label']) {
       if (!element.hasAttribute(attribute)) {
         entries.delete(attribute);
         continue;
@@ -723,6 +753,8 @@ function updateSeoMetadata() {
         translateText('浮水印／頁碼'),
         translateText('PDF 轉 JPG'),
         translateText('JPG 轉 PDF'),
+        translateText('PDF 轉 Word'),
+        translateText('PDF 轉 Excel'),
       ],
       offers: {
         '@type': 'Offer',

@@ -1,6 +1,12 @@
 const card = document.querySelector('.card');
 const tabs = [...document.querySelectorAll('.tool-tab')];
-const allToolTabs = [...document.querySelectorAll('.tool-tabs [data-tool]')];
+const toolNavigation = document.querySelector('.tool-navigation');
+const toolTabs = toolNavigation.querySelector('.tool-tabs');
+const allToolTabs = [...toolTabs.querySelectorAll('[data-tool]')];
+const advancedTools = document.querySelector('.advanced-tool-group');
+const advancedToolToggle = document.querySelector('.advanced-tool-toggle');
+const advancedToolsLabel = document.querySelector('#advanced-tools-label');
+const toolbarLabels = [...toolTabs.querySelectorAll(':scope > [data-tool]'), advancedToolsLabel];
 const mobileToolMenuButton = document.querySelector('#mobile-tool-menu-button');
 const mobileToolCurrent = document.querySelector('.mobile-tool-current');
 const mobileToolDrawer = document.querySelector('#mobile-tool-drawer');
@@ -45,6 +51,7 @@ const fileList = document.querySelector('#file-list');
 const dropTitle = document.querySelector('#drop-title');
 const dropHint = document.querySelector('#drop-hint');
 const mobileQuery = window.matchMedia('(max-width: 640px)');
+const compactNavigationQuery = window.matchMedia('(max-width: 1100px)');
 const desktopQuery = window.matchMedia('(min-width: 901px)');
 const compactUploadQuery = window.matchMedia('(max-width: 900px), (pointer: coarse)');
 const watermarkLayout = document.querySelector('#watermark-layout');
@@ -173,22 +180,66 @@ function activeTool() {
   return tabs.find((tab) => tab.classList.contains('is-active'))?.dataset.tool ?? 'unlock';
 }
 
-function activeDrawerTab() {
+function activeNavigationTab() {
   return allToolTabs.find((tab) => tab.classList.contains('is-active')) ?? allToolTabs[0];
 }
 
-function syncMobileToolDrawer() {
-  const selectedTab = activeDrawerTab();
-  mobileToolCurrent.textContent = selectedTab?.textContent.trim() || '選擇工具';
-  for (const button of mobileToolDrawerList.querySelectorAll('[data-drawer-tool]')) {
-    const selected = button.dataset.drawerTool === selectedTab?.dataset.tool;
-    button.classList.toggle('is-active', selected);
-    button.setAttribute('aria-current', selected ? 'page' : 'false');
+function focusToolNavigation() {
+  if (toolNavigation.classList.contains('is-compact')) {
+    mobileToolMenuButton.focus();
+    return;
+  }
+  const tab = activeNavigationTab();
+  (advancedTools.contains(tab) ? advancedToolToggle : tab).focus();
+}
+
+function syncNavigationFit() {
+  const compact = compactNavigationQuery.matches || toolbarLabels.some((label) => label.scrollWidth > label.clientWidth);
+  if (compact === toolNavigation.classList.contains('is-compact')) return;
+  const focused = document.activeElement;
+  toolNavigation.classList.toggle('is-compact', compact);
+  if (compact) {
+    closeAdvancedTools();
+    if (toolTabs.contains(focused)) focusToolNavigation();
+  } else if (!mobileToolDrawer.hidden) {
+    closeMobileToolDrawer();
+  } else if (focused === mobileToolMenuButton) {
+    focusToolNavigation();
   }
 }
 
+function syncToolNavigation() {
+  const selectedTab = activeNavigationTab();
+  const selectedLabel = selectedTab.textContent.trim();
+  const advancedSelected = advancedTools.contains(selectedTab);
+  advancedTools.classList.toggle('is-active', advancedSelected);
+  const advancedLabel = advancedSelected ? selectedLabel : translated('進階工具');
+  if (advancedToolsLabel.textContent !== advancedLabel) advancedToolsLabel.textContent = advancedLabel;
+  if (mobileToolCurrent.textContent !== selectedLabel) mobileToolCurrent.textContent = selectedLabel;
+  for (const button of mobileToolDrawerList.querySelectorAll('[data-drawer-tool]')) {
+    const selected = button.dataset.drawerTool === selectedTab.dataset.tool;
+    button.classList.toggle('is-active', selected);
+    button.setAttribute('aria-current', selected ? 'page' : 'false');
+  }
+  syncNavigationFit();
+}
+
+function closeAdvancedTools(restoreFocus = false) {
+  if (!advancedTools.open) return;
+  advancedTools.open = false;
+  if (restoreFocus) advancedToolToggle.focus();
+}
+
 function buildMobileToolDrawer() {
-  mobileToolDrawerList.replaceChildren(...allToolTabs.map((tab) => {
+  const advanced = document.createElement('section');
+  const heading = document.createElement('h3');
+  heading.id = 'mobile-advanced-tools-label';
+  heading.textContent = translated('進階工具');
+  advanced.className = 'mobile-advanced-tools';
+  advanced.setAttribute('aria-labelledby', heading.id);
+  advanced.append(heading);
+  const basic = [];
+  for (const tab of allToolTabs) {
     const button = document.createElement('button');
     button.type = 'button';
     button.dataset.drawerTool = tab.dataset.tool;
@@ -198,9 +249,11 @@ function buildMobileToolDrawer() {
       tab.click();
       closeMobileToolDrawer();
     });
-    return button;
-  }));
-  syncMobileToolDrawer();
+    if (advancedTools.contains(tab)) advanced.append(button);
+    else basic.push(button);
+  }
+  mobileToolDrawerList.replaceChildren(...basic, advanced);
+  syncToolNavigation();
 }
 
 function openMobileToolDrawer() {
@@ -209,9 +262,10 @@ function openMobileToolDrawer() {
   mobileToolDrawer.hidden = false;
   document.body.classList.add('mobile-drawer-open');
   mobileToolMenuButton.setAttribute('aria-expanded', 'true');
+  mobileToolDrawerList.querySelector('.is-active')?.focus();
   requestAnimationFrame(() => {
+    if (mobileToolMenuButton.getAttribute('aria-expanded') !== 'true') return;
     mobileToolDrawer.classList.add('is-open');
-    mobileToolDrawerList.querySelector('.is-active')?.focus();
   });
 }
 
@@ -222,7 +276,7 @@ function closeMobileToolDrawer() {
   mobileToolMenuButton.setAttribute('aria-expanded', 'false');
   mobileDrawerCloseTimer = window.setTimeout(() => {
     mobileToolDrawer.hidden = true;
-    mobileToolMenuButton.focus();
+    focusToolNavigation();
   }, 180);
 }
 
@@ -342,7 +396,7 @@ function updateResponsiveLayout() {
   updateUploadMode();
   updatePasswordMode();
   updateDecorationProcessLabel();
-  syncMobileToolDrawer();
+  syncToolNavigation();
 }
 
 function updatePasswordMode() {
@@ -466,6 +520,9 @@ function updateStatusPresentation() {
     awaitingDecorationOutput = false;
     clearTimeout(decorationOutputTimer);
     showErrorNotice(status.textContent, lastCoreError?.message);
+  } else {
+    lastCoreError = null;
+    hideErrorNotice();
   }
 }
 
@@ -504,6 +561,10 @@ copyGeneratedPassword.addEventListener('click', copyGeneratedPasswordToClipboard
 
 function errorExplanation(message = '') {
   const text = message.toLowerCase();
+  if (text.includes('ocr')) return {
+    reason: '這個工具需要 PDF 內有可選取的文字。',
+    actions: ['先做 OCR，再使用含文字的 PDF 轉換。'],
+  };
   if (/不一致|do not match|not match|一致しません|일치하지|no coinciden|stimmen nicht|ne correspondent pas/.test(text)) return {
     reason: '兩次輸入的密碼不一致。',
     actions: ['確認兩個欄位完全相同後再試一次。'],
@@ -1142,6 +1203,8 @@ globalThis.addEventListener('unhandledrejection', (event) => {
 
 const tabObserver = new MutationObserver(updateResponsiveLayout);
 allToolTabs.forEach((tab) => tabObserver.observe(tab, { attributes: true, attributeFilter: ['class'] }));
+const toolNavigationObserver = new ResizeObserver(syncNavigationFit);
+toolNavigationObserver.observe(toolTabs);
 
 const statusObserver = new MutationObserver(updateStatusPresentation);
 statusObserver.observe(status, { attributes: true, attributeFilter: ['data-kind'], childList: true, characterData: true, subtree: true });
@@ -1155,14 +1218,40 @@ fileListObserver.observe(fileList, { childList: true });
 mobileQuery.addEventListener?.('change', updateResponsiveLayout);
 desktopQuery.addEventListener?.('change', updateResponsiveLayout);
 compactUploadQuery.addEventListener?.('change', updateUploadMode);
+compactNavigationQuery.addEventListener('change', syncNavigationFit);
 globalThis.addEventListener('pdf-tool-language-change', updateDecorationProcessLabel);
 globalThis.addEventListener('pdf-tool-language-change', buildMobileToolDrawer);
 globalThis.addEventListener('beforeunload', () => clearDecorationOutput({ restoreDraft: false }));
 mobileToolMenuButton?.addEventListener('click', openMobileToolDrawer);
 mobileToolDrawerClose?.addEventListener('click', closeMobileToolDrawer);
 mobileToolBackdrop?.addEventListener('click', closeMobileToolDrawer);
+advancedTools.addEventListener('click', (event) => {
+  if (event.target.closest('[data-tool]')) closeAdvancedTools(true);
+});
+advancedTools.addEventListener('focusout', (event) => {
+  if (!advancedTools.contains(event.relatedTarget)) closeAdvancedTools();
+});
+document.addEventListener('pointerdown', (event) => {
+  if (!advancedTools.contains(event.target)) closeAdvancedTools();
+});
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !mobileToolDrawer.hidden) closeMobileToolDrawer();
+  const drawerOpen = mobileToolMenuButton.getAttribute('aria-expanded') === 'true';
+  if (event.key === 'Escape') {
+    if (drawerOpen) closeMobileToolDrawer();
+    else closeAdvancedTools(true);
+  }
+  if (event.key !== 'Tab' || !drawerOpen) return;
+  const controls = [...mobileToolDrawerPanel.querySelectorAll('button:not(:disabled), select:not(:disabled)')]
+    .filter((control) => control.getClientRects().length > 0);
+  const first = controls[0];
+  const last = controls.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
 });
 updateHistoryState(true);
 buildMobileToolDrawer();

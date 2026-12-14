@@ -65,6 +65,8 @@ const resourceTags = [...website.matchAll(/^    (?:<script type="module"[^\n]+<\
 const resourcePaths = resourceTags.map((tag) => tag.match(/(?:src|href)="\.\/([^"]+)"/)[1]);
 const bundlePath = resourcePaths.find((path) => /^assets\/index-.*\.js$/.test(path));
 let bundle = await read(bundlePath);
+const bundleImports = bundle.match(/^import [^\n]+/gm) ?? [];
+bundle = bundle.replace(/^import [^\n]+\n/gm, '');
 const bundledFiles = [...new Set(bundle.match(/\b(?:qpdf-[\w-]+\.wasm|pdf\.worker\.min-[\w-]+\.mjs)\b/g))];
 if (bundledFiles.length !== 2) throw new Error('PDF bundle asset names changed. Update the extension build.');
 const engineFiles = bundledFiles.map((file) => [file, file.endsWith('.wasm') ? 'qpdf.wasm' : 'pdf.worker.mjs']);
@@ -115,6 +117,8 @@ await Promise.all([
   ...engineFiles.map(([file, name]) => copy('assets/' + file, 'assets/' + name)),
   copy('assets/wasm'),
   copy('assets/pdf-lib.min.js'),
+  copy('assets/office.js'),
+  copy('assets/pdf-cmaps-6.2.108.zip'),
   copy('LICENSE'),
   write('assets/toolbox.css', [...toolboxStyles, themeStyles].join('\n')),
   write('assets/legal.css', (await read('assets/legal-pages.css')) + '\n' + themeStyles),
@@ -139,7 +143,10 @@ const toolboxScripts = [
   await read('assets/nup.js'),
   'const legalTitles = ' + JSON.stringify(legalTitles) + ';\n' + await readExtensionSource('extension-ui.js'),
 ];
-await write('assets/toolbox.js', toolboxScripts.map((script) => '{\n' + script + '\n}\n').join('\n'));
+await write('assets/toolbox.js', [
+  ...bundleImports,
+  ...toolboxScripts.map((script) => '{\n' + script + '\n}\n'),
+].join('\n'));
 
 const legalJs = (await read('assets/legal-pages.js'))
   .replace(/^import[^\n]+\n/, '')

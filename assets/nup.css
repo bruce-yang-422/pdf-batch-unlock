@@ -1,4 +1,3 @@
-.tool-tabs { grid-template-columns: repeat(9, minmax(0, 1fr)); }
 .card.nup-mode .unlock-legal-notice { display: none !important; }
 
 .nup-tool-tab {
@@ -233,14 +232,12 @@
 .nup-output-feedback .nup-result { margin-top: 14px; }
 
 @media (max-width: 900px) {
-  .tool-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .nup-workspace { grid-template-columns: 1fr; }
   .nup-preview-panel { padding: 18px; }
   .nup-preview-card { position: static; }
   .nup-preview-stage { min-height: 300px; }
 }
 @media (max-width: 640px) {
-  .nup-tool-tab { display: none; }
   .nup-layouts, .nup-number-grid { grid-template-columns: 1fr; }
   .nup-file-actions { align-items: flex-end; flex-direction: column; }
   .nup-settings { padding: 17px; }

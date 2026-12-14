@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'pdf-local-toolbox-';
-const CACHE_NAME = `${CACHE_PREFIX}v43`;
+const CACHE_NAME = `${CACHE_PREFIX}v46`;
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,6 +13,8 @@ const APP_SHELL = [
   './assets/ui-polish.css',
   './assets/nup.js',
   './assets/nup.css',
+  './assets/office.js',
+  './assets/pdf-cmaps-6.2.108.zip',
   './assets/pdf-lib.min.js',
   './assets/i18n.js',
   './assets/pwa.js',

@@ -20,6 +20,7 @@
 - 將 2 或 4 個頁面合版至 A3、A4 或 A5，並提供版面建議與縮放警示
 - 加入文字／圖片浮水印與頁碼，確認實際輸出後再下載
 - PDF 轉 JPG，支援 96、150 與 300 DPI
+- PDF 轉可編輯的 Word（.docx）或 Excel（.xlsx），掃描頁面需先做 OCR
 - JPG／JPEG 合併轉為 PDF
 - 支援 PWA 安裝、離線快取及 Chrome／Microsoft Edge 擴充功能
 - 支援淺色、深色、跟隨系統主題及 13 種介面語言
@@ -40,11 +41,11 @@
 2. 拖入檔案，或點擊上傳區選取檔案。
 3. 視需要調整檔案順序與處理選項。
 4. 執行處理並檢查結果。
-5. 下載 PDF、JPG 或 ZIP；支援預覽的工具可先確認實際輸出。
+5. 下載處理結果。支援預覽的工具可先確認實際輸出。
 
 桌面版由頂部工具列切換功能。手機版由左上角 App Bar 開啟工具抽屜，外觀與語言位於抽屜的「偏好設定」。
 
-> 合併、拆分及 PDF 轉 JPG 不直接支援加密 PDF。請先使用「移除密碼」，再處理解密後的副本。
+> 合併、拆分及 PDF 轉 JPG、Word 或 Excel 時，請先使用「移除密碼」解密受保護的 PDF。
 
 ## 使用選項
 
@@ -104,12 +105,14 @@ pwsh -File browser-extension/package.ps1
 | --- | --- |
 | QPDF WebAssembly | 移除密碼與 AES-256 加密 |
 | pdf-lib | 合併、拆分、頁面編排、浮水印及 JPG 轉 PDF |
-| PDF.js | 頁面預覽、縮圖及 PDF 轉 JPG |
-| JSZip | 封裝多檔處理結果 |
+| PDF.js | 頁面預覽、縮圖、PDF 轉 JPG 及 Office 轉檔的文字擷取 |
+| JSZip | 封裝多檔處理結果與 Office 文件 |
 | Web Crypto API | 產生加密安全的隨機密碼 |
 | Service Worker | PWA 與離線快取 |
 
 主工具的介面補強與手機導覽位於 `assets/ui-polish.js` 與 `assets/ui-polish.css`；多頁合版位於 `assets/nup.js` 與 `assets/nup.css`；翻譯集中於 `assets/i18n.js`。網站可直接部署 repository 根目錄，不需要後端或 API key。
+
+Office 轉檔位於 `assets/office.js`。`assets/pdf-cmaps-6.2.108.zip` 收錄同版本 `pdfjs-dist` 的 `cmaps/` 與授權，供部分中日韓字型在離線時擷取文字。
 
 ## 支援語言
 

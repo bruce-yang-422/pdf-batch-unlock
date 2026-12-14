@@ -20,6 +20,7 @@ A free, open-source PDF toolbox that works without uploads. PDFs, images, and pa
 - Place 2 or 4 pages on A3, A4, or A5 sheets with layout recommendations and scale warnings
 - Add text/image watermarks and page numbers, then inspect the actual output before downloading
 - Convert PDFs to JPG at 96, 150, or 300 DPI
+- Convert PDFs to editable Word (.docx) or Excel (.xlsx) files. Scanned pages require OCR first.
 - Combine JPG/JPEG images into a PDF
 - Install as a PWA or a Chrome/Microsoft Edge extension
 - Use light, dark, or system themes in 13 interface languages
@@ -40,11 +41,11 @@ Only process documents you own or are authorized to use. See the [Privacy Policy
 2. Drop files into the upload area or choose them from your device.
 3. Adjust file order and processing options when needed.
 4. Run the operation and review the result.
-5. Download the PDF, JPG, or ZIP. Tools with preview support let you inspect the actual output first.
+5. Download the result. Tools with preview support let you inspect the actual output first.
 
 On desktop, switch tools from the top navigation. On mobile, open the tool drawer from the app bar; appearance and language controls are under **Preferences**.
 
-> Merge, split, and PDF-to-JPG do not directly support encrypted PDFs. Remove the password first, then process the decrypted copy.
+> Remove the password from encrypted PDFs before merging, splitting, or converting to JPG, Word, or Excel.
 
 ## Ways to use the toolbox
 
